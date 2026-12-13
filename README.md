@@ -2,7 +2,7 @@
 
 Minecraft on a Mac, without the little things that go wrong.
 
-Fabric mod for Minecraft 26.3. Client only. **Beta.**
+Fabric mod for Minecraft 26.3 or 26.4. Client only. **Beta.**
 
 ## What it fixes
 - **Trackpad scrolling:** a swipe no longer races across the whole hotbar; it moves a few slots,
