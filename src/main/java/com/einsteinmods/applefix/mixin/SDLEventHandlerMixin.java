@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
  * Adjusts wheel events before vanilla reads their offsets; see ScrollInput.
  *
  * <p>Hooks {@code SDLEventHandler#handleMouseWheelEvent} where it stores {@code event.wheel()}:
- * vanilla then reads {@code wheel.x()} and {@code wheel.y()}, applies the macOS Shift axis swap and
+ * vanilla then reads {@code wheel.x()} and {@code wheel.y()} (26.4: inside the task it queues) and
  * passes them to {@code MouseHandler#onScroll}. Once per wheel event.
  */
 @Mixin(SDLEventHandler.class)

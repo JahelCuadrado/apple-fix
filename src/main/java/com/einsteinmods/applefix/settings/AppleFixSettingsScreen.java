@@ -8,7 +8,7 @@ import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.OptionInstance;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.AbstractSelectionList;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
@@ -20,7 +20,6 @@ import net.minecraft.client.gui.layouts.Layout;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -62,6 +61,13 @@ public final class AppleFixSettingsScreen extends Screen {
   private static final int TAB_HEADER_TEXTURE_SIZE = 16;
 
   private static final int SEPARATOR_THICKNESS = 2;
+
+  /**
+   * Vanilla's in-world footer separator; {@code Screen} keeps its own constant private since 26.4.
+   */
+  private static final Identifier IN_WORLD_FOOTER_SEPARATOR =
+      Identifier.withDefaultNamespace("textures/gui/inworld_footer_separator.png");
+
   private static final float VERTICAL_RADIANS = (float) Math.toRadians(90.0);
 
   /** The options list takes two of three columns; the right pane the third. */
@@ -166,7 +172,10 @@ public final class AppleFixSettingsScreen extends Screen {
 
   @Override
   protected void init() {
-    MenuTabBar bar = MenuTabBar.builder(tabManager, width).addTabs(scrollingTab).build();
+    MenuTabBar bar =
+        MenuTabBar.builder(tabManager, width)
+            .addTab(Component.translatable(KEY_PREFIX + "category.scrolling"), scrollingTab)
+            .build();
     tabBar = bar;
     addRenderableWidget(bar);
     bar.selectTab(0, false);
@@ -193,7 +202,7 @@ public final class AppleFixSettingsScreen extends Screen {
   protected void extractMenuBackground(GuiGraphicsExtractor graphics) {
     int headerHeight = tabBar == null ? 0 : tabBar.getRectangle().bottom();
     graphics.blit(
-        RenderPipelines.GUI_TEXTURED,
+        GuiPipeline.TEXTURED,
         CreateWorldScreen.TAB_HEADER_BACKGROUND,
         0,
         0,
@@ -208,17 +217,14 @@ public final class AppleFixSettingsScreen extends Screen {
 
   /** Darker description pane with a separator along its left edge, as YACL. */
   @Override
-  public void extractBackground(
-      GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-    super.extractBackground(graphics, mouseX, mouseY, partialTick);
+  public void extractBackground(GuiGraphicsExtractor graphics) {
+    super.extractBackground(graphics);
     if (rightPane == null) {
       return;
     }
     graphics.blit(
-        RenderPipelines.GUI_TEXTURED,
-        minecraft.level == null
-            ? MENU_LIST_BACKGROUND
-            : AbstractSelectionList.INWORLD_MENU_LIST_BACKGROUND,
+        GuiPipeline.TEXTURED,
+        minecraft.level == null ? MENU_LIST_BACKGROUND : INWORLD_MENU_LIST_BACKGROUND,
         rightPane.left(),
         rightPane.top(),
         rightPane.right(),
@@ -231,8 +237,8 @@ public final class AppleFixSettingsScreen extends Screen {
     graphics.pose().translate(rightPane.left(), rightPane.top());
     graphics.pose().rotate(VERTICAL_RADIANS);
     graphics.blit(
-        RenderPipelines.GUI_TEXTURED,
-        minecraft.level == null ? FOOTER_SEPARATOR : INWORLD_FOOTER_SEPARATOR,
+        GuiPipeline.TEXTURED,
+        minecraft.level == null ? FOOTER_SEPARATOR : IN_WORLD_FOOTER_SEPARATOR,
         0,
         0,
         0.0F,
@@ -245,9 +251,8 @@ public final class AppleFixSettingsScreen extends Screen {
   }
 
   @Override
-  public void extractRenderState(
-      GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-    super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+  public void extractRenderState(GuiGraphicsExtractor graphics) {
+    super.extractRenderState(graphics);
     if (descriptionArea != null) {
       description.extract(graphics, descriptionArea);
     }
@@ -324,11 +329,6 @@ public final class AppleFixSettingsScreen extends Screen {
    */
   private final class ScrollingTab implements Tab {
     private final FrameLayout bounds = new FrameLayout();
-
-    @Override
-    public Component getTabTitle() {
-      return Component.translatable(KEY_PREFIX + "category.scrolling");
-    }
 
     @Override
     public Component getTabExtraNarration() {
