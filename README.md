@@ -33,3 +33,10 @@ Requires JDK 25. `./gradlew runClient` · `./gradlew build` (compile, format che
 ## License
 
 MIT.
+
+---
+
+<a href="https://ko-fi.com/jahelcuadrado"><img src="https://raw.githubusercontent.com/JahelCuadrado/apple-fix/main/docs/media/link-ko-fi.png" alt="Support me on Ko-fi" width="172"></a>
+<a href="https://github.com/JahelCuadrado"><img src="https://raw.githubusercontent.com/JahelCuadrado/apple-fix/main/docs/media/link-github.png" alt="GitHub" width="172"></a>
+<a href="https://github.com/JahelCuadrado/apple-fix/issues"><img src="https://raw.githubusercontent.com/JahelCuadrado/apple-fix/main/docs/media/link-report-bug.png" alt="Report a bug" width="172"></a>
+<a href="https://modrinth.com/user/Einstein"><img src="https://raw.githubusercontent.com/JahelCuadrado/apple-fix/main/docs/media/link-more-mods.png" alt="More mods" width="172"></a>
